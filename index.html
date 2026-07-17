@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T&amp;M Nail Studio — Gel, Extensions & Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#221319;
+    --ink-soft:#4a3540;
+    --cream:#FBF6F0;
+    --paper:#FDFAF6;
+    --blush:#F3C7D2;
+    --blush-deep:#e6a9ba;
+    --berry:#7D1F45;
+    --lacquer:#C31F3D;
+    --gold:#B98B46;
+    --line: rgba(34,19,25,0.12);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3, .display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'Manrope', sans-serif;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--berry);
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,246,240,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+    max-width:1120px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:22px;
+    font-weight:500;
+    letter-spacing:0.02em;
+  }
+  .logo em{color:var(--berry); font-style:italic;}
+  .nav-links{ display:flex; gap:32px; list-style:none; padding:0; margin:0; font-size:14px; font-weight:600;}
+  .nav-links a{ text-decoration:none; opacity:0.75; transition:opacity 0.2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    background:var(--ink); color:var(--cream);
+    padding:10px 20px; font-size:13px; font-weight:700;
+    text-decoration:none; letter-spacing:0.04em;
+    border-radius:var(--radius);
+    white-space:nowrap;
+  }
+  .menu-btn{display:none; background:none; border:none; font-size:24px; cursor:pointer; color:var(--ink);}
+  @media (max-width:800px){
+    .nav-links{ position:fixed; top:73px; left:0; right:0; background:var(--paper);
+      flex-direction:column; padding:24px 32px; gap:20px; border-bottom:1px solid var(--line);
+      transform:translateY(-150%); transition:transform 0.3s ease; }
+    .nav-links.open{transform:translateY(0);}
+    .menu-btn{display:block;}
+    .nav-cta{display:none;}
+  }
+
+  /* HERO */
+  .hero{
+    padding:72px 0 96px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:64px;
+    align-items:center;
+  }
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; gap:48px;}
+  }
+  .hero h1{
+    font-size:clamp(40px, 6vw, 68px);
+    line-height:1.02;
+  }
+  .hero h1 .accent{ font-style:italic; color:var(--berry);}
+  .hero p.lede{
+    font-size:18px; line-height:1.6; color:var(--ink-soft);
+    max-width:440px; margin:24px 0 32px;
+  }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--ink); color:var(--cream);
+    padding:16px 28px; font-size:14px; font-weight:700;
+    letter-spacing:0.04em; text-decoration:none;
+    border-radius:var(--radius);
+    display:inline-block;
+    transition:transform 0.15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-secondary{
+    padding:16px 28px; font-size:14px; font-weight:700;
+    letter-spacing:0.04em; text-decoration:none;
+    border:1.5px solid var(--ink); border-radius:var(--radius);
+    display:inline-block;
+  }
+
+  /* swatch wall — signature element */
+  .swatch-panel{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:32px;
+  }
+  .swatch-panel .label{
+    font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:18px; display:block;
+  }
+  .nail-preview{
+    display:flex; justify-content:center; margin-bottom:28px;
+  }
+  .nail-preview svg{ width:120px; height:160px; }
+  .nail-tip{ transition: fill 0.35s ease; }
+  .swatches{
+    display:grid; grid-template-columns:repeat(6,1fr); gap:10px;
+  }
+  .swatch{
+    aspect-ratio:1; border-radius:50%; cursor:pointer;
+    border:2px solid transparent;
+    transition:transform 0.15s ease, border-color 0.15s ease;
+  }
+  .swatch:hover{transform:scale(1.08);}
+  .swatch.active{border-color:var(--ink);}
+  .swatch-caption{
+    text-align:center; font-size:13px; color:var(--ink-soft);
+    margin-top:16px; font-weight:600; min-height:18px;
+  }
+
+  section{padding:96px 0;}
+  .section-head{ max-width:560px; margin-bottom:56px;}
+  .section-head h2{ font-size:clamp(30px,4vw,42px); margin-top:12px;}
+  .section-head p{ color:var(--ink-soft); font-size:16px; margin-top:16px; line-height:1.6;}
+
+  /* BOOKING FORM */
+  .booking-form{ max-width:640px;}
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px;}
+  @media (max-width:600px){ .form-row{grid-template-columns:1fr;} }
+  .form-field{ display:flex; flex-direction:column; margin-bottom:20px;}
+  .form-row .form-field{ margin-bottom:0;}
+  .form-field label{ font-size:13px; font-weight:700; color:var(--ink-soft); margin-bottom:8px;}
+  .form-field input, .form-field select, .form-field textarea{
+    font-family:'Manrope', sans-serif; font-size:15px; color:var(--ink);
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:12px 14px;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus{
+    outline:none; border-color:var(--berry);
+  }
+  .form-field textarea{ resize:vertical; font-family:'Manrope', sans-serif;}
+
+  /* SERVICES */
+  .services{background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .service-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);}
+  .service-card{ background:var(--paper); padding:40px 32px;}
+  @media (max-width:800px){ .service-grid{grid-template-columns:1fr;} }
+  .service-card .num{ font-family:'Fraunces',serif; font-size:14px; color:var(--gold); font-weight:600; letter-spacing:0.06em;}
+  .service-card h3{ font-size:26px; margin:16px 0 12px;}
+  .service-card p{ color:var(--ink-soft); font-size:15px; line-height:1.6; margin-bottom:20px;}
+  .service-card .price{ font-size:14px; font-weight:700; color:var(--berry);}
+  .swatch-row{ display:flex; gap:8px; margin-bottom:20px;}
+  .swatch-row span{ width:22px; height:22px; border-radius:50%; display:inline-block; border:1px solid var(--line);}
+
+  /* GALLERY */
+  .gallery-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  @media (max-width:900px){ .gallery-grid{grid-template-columns:repeat(2,1fr);} }
+  .look-card{ background:var(--paper); border:1px solid var(--line); border-radius:6px; overflow:hidden;}
+  .look-visual{ height:180px; display:flex; align-items:center; justify-content:center; position:relative;}
+  .look-visual svg{ width:70px; height:100px;}
+  .look-meta{ padding:16px 18px; border-top:1px solid var(--line);}
+  .look-meta .name{ font-family:'Fraunces',serif; font-size:17px; font-weight:500;}
+  .look-meta .desc{ font-size:13px; color:var(--ink-soft); margin-top:4px;}
+
+  /* PRICING */
+  .pricing-list{ border-top:1px solid var(--line);}
+  .price-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:22px 0; border-bottom:1px solid var(--line);
+    gap:24px;
+  }
+  .price-row .name{ font-family:'Fraunces',serif; font-size:19px;}
+  .price-row .desc{ font-size:13px; color:var(--ink-soft); margin-top:4px;}
+  .price-row .amount{ font-size:17px; font-weight:700; white-space:nowrap;}
+
+  /* TESTIMONIAL / CTA STRIP */
+  .cta-strip{
+    background:var(--ink); color:var(--cream);
+    padding:80px 0; text-align:center;
+  }
+  .cta-strip .eyebrow{color:var(--blush);}
+  .cta-strip h2{ font-size:clamp(28px,4vw,44px); color:var(--cream); margin-top:14px;}
+  .cta-strip p{ color:rgba(251,246,240,0.7); margin-top:16px; font-size:16px;}
+  .cta-strip .btn-primary{ background:var(--cream); color:var(--ink); margin-top:32px;}
+
+  /* FOOTER */
+  footer{ padding:64px 0 40px;}
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px;}
+  @media (max-width:700px){ .footer-grid{grid-template-columns:1fr; gap:32px;} }
+  .footer-grid h4{ font-size:13px; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; color:var(--ink-soft); margin-bottom:16px;}
+  .footer-grid p, .footer-grid a{ font-size:15px; line-height:1.9; text-decoration:none; display:block; color:var(--ink);}
+  .footer-bottom{ margin-top:56px; padding-top:24px; border-top:1px solid var(--line); font-size:13px; color:var(--ink-soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">T&amp;M <em>Nail Studio</em></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Visit</a></li>
+    </ul>
+    <a href="#book" class="nav-cta">Book now</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">&#9776;</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Gel &middot; Extensions &middot; Nail Art</span>
+      <h1>Nails that hold<br>their <span class="accent">gloss.</span></h1>
+      <p class="lede">A home-based nail studio in Oil Springs, run by two sisters. Gel extensions, natural nail gel polish, and hand-done designs — good quality, and we'd love to do your next set.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Book an appointment</a>
+        <a href="#gallery" class="btn-secondary">See the work</a>
+      </div>
+    </div>
+
+    <div class="swatch-panel">
+      <span class="label">Try a shade</span>
+      <div class="nail-preview">
+        <svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 8 C20 8 12 45 12 75 C12 112 28 132 50 132 C72 132 88 112 88 75 C88 45 80 8 50 8 Z"
+            fill="#f0d9c8" stroke="#221319" stroke-width="1.2"/>
+          <path id="nailTip" class="nail-tip" d="M50 8 C20 8 12 45 12 75 C12 88 15 98 21 105 C30 60 70 60 79 105 C85 98 88 88 88 75 C88 45 80 8 50 8 Z"
+            fill="#C31F3D" stroke="#221319" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div class="swatches">
+        <div class="swatch active" style="background:#C31F3D" data-color="#C31F3D" data-name="Lacquer Red"></div>
+        <div class="swatch" style="background:#7D1F45" data-color="#7D1F45" data-name="Berry Ink"></div>
+        <div class="swatch" style="background:#F3C7D2" data-color="#F3C7D2" data-name="Sheer Blush"></div>
+        <div class="swatch" style="background:#B98B46" data-color="#B98B46" data-name="Champagne Gold"></div>
+        <div class="swatch" style="background:#2c2c2a" data-color="#2c2c2a" data-name="Espresso Noir"></div>
+        <div class="swatch" style="background:#e8e2d8" data-color="#e8e2d8" data-name="Milk Nude"></div>
+        <div class="swatch" style="background:#8fa998" data-color="#8fa998" data-name="Sage Matte"></div>
+        <div class="swatch" style="background:#c68ea8" data-color="#c68ea8" data-name="Dusty Mauve"></div>
+        <div class="swatch" style="background:#3f5b73" data-color="#3f5b73" data-name="Denim Blue"></div>
+        <div class="swatch" style="background:#d9a441" data-color="#d9a441" data-name="Honey Chrome"></div>
+        <div class="swatch" style="background:#5a2438" data-color="#5a2438" data-name="Merlot"></div>
+        <div class="swatch" style="background:#f5f2ee" data-color="#f5f2ee" data-name="Bare Gloss"></div>
+      </div>
+      <div class="swatch-caption" id="swatchCaption">Lacquer Red</div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What we do</span>
+      <h2>Three ways to leave with better nails</h2>
+      <p>Run by sisters, out of our home studio in Oil Springs. Prices below are starting points — final cost depends on length and design detail.</p>
+    </div>
+  </div>
+  <div class="service-grid">
+    <div class="service-card">
+      <div class="num">01</div>
+      <h3>Gel extensions</h3>
+      <p>Sculpted gel extensions built to your preferred length and shape — a full, durable set with a glass-like finish.</p>
+      <div class="price">$40</div>
+    </div>
+    <div class="service-card">
+      <div class="num">02</div>
+      <h3>Natural nail gel polish</h3>
+      <p>A soak-off gel polish on your natural nail — clean, glossy, and long-wearing without any added length.</p>
+      <div class="price">$25</div>
+    </div>
+    <div class="service-card">
+      <div class="num">03</div>
+      <h3>Designs</h3>
+      <p>Hand-done nail art added to either service — from a simple accent to a fully custom set, priced by how many nails and how detailed the design is.</p>
+      <div class="price">$5–10+ per design</div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Recent sets</span>
+      <h2>A look at the design menu</h2>
+      <p>A few of the finishes clients ask for most. Bring a photo, or we'll build something new together.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section id="pricing" style="background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Simple, upfront rates</h2>
+    </div>
+    <div class="pricing-list">
+      <div class="price-row">
+        <div><div class="name">Gel extensions</div><div class="desc">Full sculpted set, your choice of length and shape</div></div>
+        <div class="amount">$40</div>
+      </div>
+      <div class="price-row">
+        <div><div class="name">Natural nail gel polish</div><div class="desc">Soak-off gel colour on your natural nail</div></div>
+        <div class="amount">$25</div>
+      </div>
+      <div class="price-row">
+        <div><div class="name">Design on natural nail</div><div class="desc">Added to a natural nail gel set</div></div>
+        <div class="amount">+$5</div>
+      </div>
+      <div class="price-row">
+        <div><div class="name">Design on extensions</div><div class="desc">Priced by number of nails and difficulty</div></div>
+        <div class="amount">+$5&ndash;10+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <div class="wrap">
+    <span class="eyebrow">Ready when you are</span>
+    <h2>Let's get your nails done right.</h2>
+    <p>Appointments book up fastest on weekends — reach out a few days ahead if you can.</p>
+    <a href="#book" class="btn-primary">Book your appointment</a>
+  </div>
+</div>
+
+<section id="book" style="background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Book online</span>
+      <h2>Request an appointment</h2>
+      <p>Fill this in and it opens as an email straight to us — we'll text or email you back to confirm.</p>
+    </div>
+    <form id="bookingForm" class="booking-form" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="booking">
+      <p style="position:absolute; left:-9999px;"><label>Leave this blank: <input name="bot-field"></label></p>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="bName">Name</label>
+          <input type="text" id="bName" name="Name" required placeholder="Your name">
+        </div>
+        <div class="form-field">
+          <label for="bPhone">Phone or email</label>
+          <input type="text" id="bPhone" name="Contact" required placeholder="Best way to reach you">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="bService">Service</label>
+          <select id="bService" name="Service">
+            <option>Gel extensions ($40)</option>
+            <option>Natural nail gel polish ($25)</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="bDesign">Design add-on</label>
+          <select id="bDesign" name="Design">
+            <option>No design</option>
+            <option>Flowers</option>
+            <option>Ombre</option>
+            <option>French</option>
+            <option>3D</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="bDate">Preferred date</label>
+          <input type="date" id="bDate" name="PreferredDate">
+        </div>
+        <div class="form-field">
+          <label for="bTime">Preferred time</label>
+          <input type="time" id="bTime" name="PreferredTime">
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="bNotes">Anything else?</label>
+        <textarea id="bNotes" name="Notes" rows="3" placeholder="Nail length, colour ideas, allergies, etc."></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="border:none; cursor:pointer;">Send booking request</button>
+      <p id="formNote" style="font-size:13px; color:var(--ink-soft); margin-top:14px;">Prefer texting instead? Message <a href="sms:+15192826201" style="color:var(--berry); font-weight:600;">(519) 282-6201</a>.</p>
+    </form>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Visit</h4>
+        <p>Home studio — Oil Springs, ON<br>Exact address shared when you book</p>
+        <p style="margin-top:12px;">Tue&ndash;Sat, 10am&ndash;6pm<br>Closed Sun &amp; Mon</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="sms:+15192826201">(519) 282-6201 — text only</a>
+        <a href="mailto:trugrant81@gmail.com">trugrant81@gmail.com</a>
+      </div>
+      <div>
+        <h4>Book</h4>
+        <p style="margin-bottom:16px;">Use the form above, or text/email us directly.</p>
+        <a href="#book" class="btn-secondary" style="padding:12px 20px; font-size:13px;">Book online</a>
+      </div>
+    </div>
+    <div class="footer-bottom wrap" style="padding:0;">
+      <span>&copy; 2026 T&amp;M Nail Studio</span>
+      <span>Placeholder address &amp; contact details — swap in your own.</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.getElementById('bookingForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var form = e.target;
+    var formData = new FormData(form);
+    var note = document.getElementById('formNote');
+
+    var name = document.getElementById('bName').value;
+    var contact = document.getElementById('bPhone').value;
+    var service = document.getElementById('bService').value;
+    var design = document.getElementById('bDesign').value;
+    var date = document.getElementById('bDate').value;
+    var time = document.getElementById('bTime').value;
+    var notes = document.getElementById('bNotes').value;
+
+    function fallbackToEmail(){
+      var subject = 'Booking request from ' + name;
+      var body =
+        'Name: ' + name + '\n' +
+        'Reach me at: ' + contact + '\n' +
+        'Service: ' + service + '\n' +
+        'Design: ' + design + '\n' +
+        'Preferred date: ' + (date || 'no preference') + '\n' +
+        'Preferred time: ' + (time || 'no preference') + '\n' +
+        'Notes: ' + (notes || 'none');
+      window.location.href = 'mailto:trugrant81@gmail.com?subject=' +
+        encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    }
+
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(formData).toString()
+    }).then(function(response){
+      if(response.ok){
+        form.style.display = 'none';
+        note.textContent = "Thanks, " + name + " — we've got your request and will be in touch soon.";
+      } else {
+        fallbackToEmail();
+      }
+    }).catch(function(){
+      fallbackToEmail();
+    });
+  });
+</script>
+
+<script>
+  // mobile nav toggle
+  document.getElementById('menuBtn').addEventListener('click', function(){
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // swatch interaction — signature "try a shade" preview
+  var swatches = document.querySelectorAll('.swatch');
+  var tip = document.getElementById('nailTip');
+  var caption = document.getElementById('swatchCaption');
+  swatches.forEach(function(sw){
+    sw.addEventListener('click', function(){
+      swatches.forEach(function(s){ s.classList.remove('active'); });
+      sw.classList.add('active');
+      tip.setAttribute('fill', sw.getAttribute('data-color'));
+      caption.textContent = sw.getAttribute('data-name');
+    });
+  });
+
+  // gallery — generated nail-shape "look" cards, no external images needed
+  var looks = [
+    { name:'Flowers', desc:'Hand-painted floral accents', bg:'#f2ede4', tip:'#f5f0e8', mode:'line' },
+    { name:'Ombre', desc:'Blended colour fade', bg:'#f7e2d9', tip:'#e8846b', mode:'ombre' },
+    { name:'French', desc:'Classic white tip, clean line', bg:'#f5f0e8', tip:'#ffffff', mode:'french' },
+    { name:'3D', desc:'Raised, sculpted embellishments', bg:'#f2e2e8', tip:'#7D1F45', mode:'solid' }
+  ];
+  var grid = document.getElementById('galleryGrid');
+  looks.forEach(function(l){
+    var card = document.createElement('div');
+    card.className = 'look-card';
+    var tipShape = l.mode === 'french'
+      ? '<path d="M50 8 C20 8 12 45 12 75 C12 88 15 98 21 105 C30 60 70 60 79 105 C85 98 88 88 88 75 C88 45 80 8 50 8 Z" fill="'+l.tip+'" stroke="#221319" stroke-width="1.2"/>'
+      : l.mode === 'ombre'
+      ? '<defs><linearGradient id="g'+l.name.replace(/\\s/g,'')+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+l.bg+'"/><stop offset="100%" stop-color="'+l.tip+'"/></linearGradient></defs><path d="M50 8 C20 8 12 45 12 75 C12 112 28 132 50 132 C72 132 88 112 88 75 C88 45 80 8 50 8 Z" fill="url(#g'+l.name.replace(/\\s/g,'')+')" stroke="#221319" stroke-width="1.2"/>'
+      : l.mode === 'line'
+      ? '<path d="M50 8 C20 8 12 45 12 75 C12 112 28 132 50 132 C72 132 88 112 88 75 C88 45 80 8 50 8 Z" fill="'+l.tip+'" stroke="#221319" stroke-width="1.2"/><path d="M22 60 Q50 40 78 60" fill="none" stroke="#B98B46" stroke-width="2"/>'
+      : '<path d="M50 8 C20 8 12 45 12 75 C12 112 28 132 50 132 C72 132 88 112 88 75 C88 45 80 8 50 8 Z" fill="'+l.tip+'" stroke="#221319" stroke-width="1.2"/>';
+    card.innerHTML =
+      '<div class="look-visual" style="background:'+l.bg+'">' +
+        '<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">' + tipShape + '</svg>' +
+      '</div>' +
+      '<div class="look-meta">' +
+        '<div class="name">'+l.name+'</div>' +
+        '<div class="desc">'+l.desc+'</div>' +
+      '</div>';
+    grid.appendChild(card);
+  });
+</script>
+
+</body>
+</html>
